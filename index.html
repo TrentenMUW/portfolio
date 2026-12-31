@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trenten Moore Portfolio</title>
+  <meta name="description" content="Software projects by Trenten Moore: an interactive globe with live NOAA weather, a zoomable lifelong timeline, and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trenten Moore Portfolio">
+  <meta property="og:description" content="Software projects by Trenten Moore: an interactive globe with live NOAA weather, a zoomable lifelong timeline, and more.">
+  <meta property="og:url" content="https://trentenmuw.github.io/portfolio/">
+  <meta property="og:image" content="https://trentenmuw.github.io/portfolio/images/terra-explore.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <div class="wrap">
+    <header class="intro">
+      <h1>Trenten Moore</h1>
+      <p class="lede">I build interactive web apps that make large, messy data easy to explore. I'm a senior at the University of Washington Tacoma, looking for software development roles.</p>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#approach">How I work</a>
+        <a href="https://github.com/TrentenMUW">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Projects</h2>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>TERRA</h3>
+            <p class="meta">Two-person project · JavaScript, three.js, NOAA and NASA open data</p>
+            <p>An interactive globe for exploring Earth's history and weather. Move the timeline to any date to see recorded earthquakes, eruptions and tsunamis, or switch to live weather with a forecast up to 16 days ahead.</p>
+            <h4>What I worked on</h4>
+            <ul>
+              <li>Moved the globe from a 2D canvas to GPU rendering with three.js.</li>
+              <li>Built the 16-layer weather page. It downloads and decodes NOAA forecast files directly in the browser, with no server.</li>
+              <li>Checked the decoded weather against readings from 47 airports. It was typically within 2.2 °C and 1.8 m/s of wind.</li>
+              <li>Added the Titanic and Endurance voyages, with a source and a certainty label on every position.</li>
+            </ul>
+            <p class="actions">
+              <a class="btn" href="https://globe-project-sigma.vercel.app/">Open TERRA</a>
+              <a href="https://trentenmuw.github.io/videos/terra-demo.mp4">Watch the demo</a>
+              <a href="https://github.com/ArcAngieO/GlobeProject">View code</a>
+            </p>
+            <p class="note">Made with Angelina Christianson. Inspired by, and partly adapted from, <a href="https://earth.nullschool.net">earth.nullschool.net</a>.</p>
+          </div>
+          <div class="shots">
+            <a href="images/terra-explore.jpg"><img src="images/terra-explore.jpg" width="1440" height="900" alt="TERRA's globe centered on Africa, with animated wind, earthquake markers and a timeline set to December 31, 2026"></a>
+            <div class="pair">
+              <a href="images/terra-weather.jpg"><img src="images/terra-weather.jpg" loading="lazy" alt="TERRA's weather page showing surface wind with a pinned readout"></a>
+              <a href="images/terra-endurance.jpg"><img src="images/terra-endurance.jpg" loading="lazy" alt="The Endurance's drift track and boat journeys drawn on the globe"></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Continuum</h3>
+            <p class="meta">Solo project · React, TypeScript, IndexedDB, Playwright</p>
+            <p>A calendar without the grid. Time is one continuous line that zooms smoothly from minutes to decades, with repeating events, milestones, and imports from Google, Outlook and Apple calendars.</p>
+            <h4>Highlights</h4>
+            <ul>
+              <li>Handles daylight saving changes, leap years and time zones correctly at every zoom level.</li>
+              <li>Profiled and fixed freezes of up to 2.9 seconds. In the final benchmark, the slowest panning frame was 49 ms with 1,000 events and 50 repeating series.</li>
+              <li>Runs 229 unit and component tests and 7 browser tests before each deploy.</li>
+              <li>Keeps all data on the user's device, with full backup and restore.</li>
+            </ul>
+            <p class="actions">
+              <a class="btn" href="https://trentenmuw.github.io/continuum/">Open Continuum</a>
+              <a href="https://github.com/TrentenMUW/continuum">View code</a>
+            </p>
+          </div>
+          <div class="shots">
+            <a href="images/continuum.jpg"><img src="images/continuum.jpg" width="1200" height="500" loading="lazy" alt="Continuum's timeline showing several days of sample events in colored category lanes, with a red line marking the current time"></a>
+          </div>
+        </article>
+
+        <div class="more">
+          <article>
+            <h3>Dungeon RPG</h3>
+            <p class="meta">Team project · Godot, GDScript, SQLite</p>
+            <p>A top-down 2D dungeon game. I worked on combat, chests and inventories, and moved the game's stats, enemies and loot into a SQLite database with migrations and integration tests.</p>
+            <p class="actions"><a href="https://github.com/annoah-edu/tcss360-dungeon-rpg">View code</a></p>
+          </article>
+          <article>
+            <h3>Scrawdle</h3>
+            <p class="meta">Team of four · JavaScript, Supabase, Vercel</p>
+            <p>A daily drawing game with multiplayer lobbies. I added the custom color picker, daily streaks, the leaderboard, Time Challenge mode, and player kicking with vote-to-kick.</p>
+            <p class="actions"><a href="https://scrawdle.vercel.app">Play Scrawdle</a> <a href="https://github.com/kevlam1/Scrawdle">View code</a></p>
+          </article>
+          <article>
+            <h3>Power Atlas</h3>
+            <p class="meta">Solo prototype · React, TypeScript, Cloudflare Workers</p>
+            <p>A graph explorer that ties every connection to its sources and finds the shortest path between any two people. It works offline and includes an AI assistant limited to the app's own data. The demo uses fictional people.</p>
+            <p class="actions"><a href="https://trentenmuw.github.io/PowerAtlas/?demo">Open the demo</a> <a href="https://github.com/TrentenMUW/PowerAtlas">View code</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="approach" class="approach" aria-labelledby="approach-h">
+        <h2 id="approach-h">How I work</h2>
+        <div>
+          <p>I use AI coding tools, mainly Claude Code, and I'm open about it. For Continuum, I started with a full written spec, built it in stages, and checked each stage by hand before starting the next.</p>
+          <p>I also keep a build log of what I asked for, what changed, and what the AI got wrong. <a href="https://github.com/TrentenMUW/continuum/blob/main/LOG.md">Continuum's log</a> is a good example.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Trenten Moore</span>
+      <a href="https://github.com/TrentenMUW">github.com/TrentenMUW</a>
+    </footer>
+  </div>
+</body>
+</html>
