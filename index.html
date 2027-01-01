@@ -15,70 +15,49 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,700..900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#projects">Skip to projects</a>
-  <header class="intro">
-    <div class="wrap">
-      <h1>Trenten Moore</h1>
-      <p class="lede">I find, clean and check data, then turn it into tools people can explore. I'm a computer science senior at the University of Washington Tacoma, looking for a data analytics internship.</p>
-      <nav aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#sources">Data sources</a>
-        <a href="#experience">Experience</a>
-        <a href="Trenten-Moore-Resume.pdf">Resume</a>
-        <a href="https://github.com/TrentenMUW">GitHub</a>
-        <a href="https://www.linkedin.com/in/trenten-h-moore/">LinkedIn</a>
-        <a href="mailto:trentenhmoore@gmail.com">Email me</a>
-      </nav>
+  <a class="skip" href="#story">Skip to story</a>
+  <header class="top">
+    <div class="mast">
+      <a class="name" href="./">Trenten Moore</a>
+      <div class="mast-links"><a class="pill" href="Trenten-Moore-Resume.pdf">Resume</a><a class="pill solid" href="mailto:trentenhmoore@gmail.com">Email me</a></div>
     </div>
+    <nav aria-label="Main">
+      <a href="#terra">TERRA</a><a href="#earthquakes">Earthquakes</a><a href="#sources">Data sources</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <div class="wrap">
-    <main>
-      <section id="projects" aria-labelledby="projects-h">
-        <h2 id="projects-h">Projects</h2>
+  <div class="page">
+    <main id="story">
+      <article>
+        <p class="tags"><span>Data</span><em>Portfolio</em></p>
+        <h1>The tsunami toll read 316,000. The real number was about 7</h1>
+        <div class="byline">
+          <p>By <a href="#contact">Trenten Moore</a></p>
+          <p>Updated <time datetime="2027-01-01">Jan. 1, 2027</time></p>
+        </div>
 
-        <article class="feature">
-          <div class="feature-text">
-            <h3>TERRA</h3>
-            <p class="meta">Two-person project · JavaScript, three.js, NOAA and NASA open data</p>
-            <p>An interactive globe for exploring Earth's history and weather. Move the timeline to any date to see recorded earthquakes, eruptions and tsunamis, or switch to live weather with a forecast up to 16 days ahead.</p>
-            <h4>My work with the data</h4>
-            <ul>
-              <li><strong>Cleaned the records.</strong> I pulled 9,124 events from NOAA's API, leaving out 529 with no location and 1,089 tsunamis NOAA rates as doubtful.</li>
-              <li><strong>Caught a misleading number.</strong> NOAA's total for the 2010 Haiti tsunami includes the earthquake: 316,000 deaths, when the tsunami itself killed about 7.</li>
-              <li><strong>Checked the results.</strong> Decoded weather was typically within 2.2 °C and 1.8 m/s of readings from 47 airports.</li>
-              <li><strong>Showed the uncertainty.</strong> Every position on the Titanic and Endurance voyages has a source and a certainty label.</li>
-            </ul>
-            <p>I also built the 16-layer weather page and moved the globe to GPU rendering with three.js.</p>
-            <p class="actions">
-              <a class="btn" href="https://globe-project-sigma.vercel.app/">Open TERRA</a>
-              <a href="https://trentenmuw.github.io/videos/terra-demo.mp4">Watch the demo</a>
-              <a href="https://github.com/ArcAngieO/GlobeProject">View code</a>
-            </p>
-            <p class="note">Made with Angelina Christianson. Inspired by, and partly adapted from, <a href="https://earth.nullschool.net">earth.nullschool.net</a>.</p>
-          </div>
-          <div class="shots">
-            <a href="images/terra-explore.jpg"><img src="images/terra-explore.jpg" width="1440" height="900" alt="TERRA's globe centered on Africa, with animated wind, earthquake markers and a timeline set to December 31, 2026"></a>
-            <div class="pair">
-              <a href="images/terra-weather.jpg"><img src="images/terra-weather.jpg" loading="lazy" alt="TERRA's weather page showing surface wind with a pinned readout"></a>
-              <a href="images/terra-endurance.jpg"><img src="images/terra-endurance.jpg" loading="lazy" alt="The Endurance's drift track and boat journeys drawn on the globe"></a>
-            </div>
-          </div>
-        </article>
+        <figure class="lead">
+          <a href="images/terra-explore.jpg"><img src="images/terra-explore.jpg" width="1440" height="900" alt="TERRA's globe centered on Africa, with animated wind, earthquake markers and a timeline set to December 31, 2026"></a>
+          <figcaption>TERRA plots 9,124 earthquakes, eruptions and tsunamis from NOAA's records.</figcaption>
+        </figure>
 
-        <article class="finding">
-          <div>
-            <h3>Earthquake records grew. Big earthquakes didn't.</h3>
-            <p>NOAA lists 239 significant earthquakes for the 1920s and 594 for the 2010s. Read alone, that looks like a planet getting more violent.</p>
-            <p>The largest quakes tell a different story: 48 in the 1920s and 54 in the 2010s. Nearly all the growth is in smaller quakes, which fits better detection and reporting, not more big earthquakes.</p>
-            <p class="note">The 1900s and 1910s show more large quakes, but magnitudes from early instruments are less certain.</p>
-            <p class="actions"><a href="https://github.com/TrentenMUW/portfolio/tree/main/analysis">View the data and script</a></p>
-          </div>
-          <figure>
+        <p>One field in NOAA's hazard database lists 316,000 deaths for the 2010 Haiti tsunami. That total includes the earthquake that caused it. The tsunami itself killed about 7 people.</p>
+        <p>I caught the difference while building TERRA, an interactive globe of Earth's history and weather. Using the wrong field would have put a false death toll on the map.</p>
+        <p>I'm a computer science senior at the University of Washington Tacoma, looking for a data analytics internship. I find, clean and check data, then turn it into tools people can explore.</p>
+
+        <h2 id="terra">Cleaning 9,124 records</h2>
+        <p>TERRA's events come from NOAA's public API. I left out 529 records with no location and 1,089 tsunamis that NOAA rates as doubtful, then put the rest into one shared format.</p>
+        <p>I built TERRA with Angelina Christianson. My work also includes its 16-layer weather page and moving the globe to GPU rendering with three.js.</p>
+        <p class="actions"><a class="btn" href="https://globe-project-sigma.vercel.app/">Open TERRA</a><a href="https://trentenmuw.github.io/videos/terra-demo.mp4">Watch the demo</a><a href="https://github.com/ArcAngieO/GlobeProject">View code</a></p>
+
+        <h2 id="earthquakes">Earthquake records grew. Big earthquakes didn't</h2>
+        <p>NOAA lists 239 significant earthquakes for the 1920s and 594 for the 2010s. Read alone, that looks like a planet getting more violent.</p>
+        <p>The largest quakes tell a different story: 48 in the 1920s and 54 in the 2010s. Nearly all the growth is in smaller quakes, which fits better detection and reporting, not more big earthquakes.</p>
+        <figure class="data">
             <figcaption>Significant earthquakes recorded per decade</figcaption>
             <p class="legend"><span><i class="k-large"></i>Magnitude 7.5 or more</span><span><i class="k-rest"></i>Smaller or unknown</span></p>
             <div class="chart">
@@ -117,54 +96,24 @@
             </details>
             <p class="note">Source: NOAA NCEI Global Significant Earthquake Database, as cleaned for TERRA.</p>
           </figure>
-        </article>
+        <p>The 1900s and 1910s show more large quakes, but magnitudes from early instruments are less certain. <a href="https://github.com/TrentenMUW/portfolio/tree/main/analysis">The data and script are on GitHub.</a></p>
 
-        <article class="feature">
-          <div class="feature-text">
-            <h3>Continuum</h3>
-            <p class="meta">Solo project · React, TypeScript, IndexedDB, Playwright</p>
-            <p>A calendar without the grid. Time is one continuous line that zooms smoothly from minutes to decades, with repeating events, milestones, and imports from Google, Outlook and Apple calendars.</p>
-            <h4>Highlights</h4>
-            <ul>
-              <li>Handles daylight saving changes, leap years and time zones correctly at every zoom level.</li>
-              <li>Profiled and fixed freezes of up to 2.9 seconds. In the final benchmark, the slowest panning frame was 49 ms with 1,000 events and 50 repeating series.</li>
-              <li>Runs 229 unit and component tests and 7 browser tests before each deploy.</li>
-              <li>Checks every imported calendar or spreadsheet row, lists errors by row number, and avoids duplicates when a calendar is imported again.</li>
-            </ul>
-            <p class="actions">
-              <a class="btn" href="https://trentenmuw.github.io/continuum/">Open Continuum</a>
-              <a href="https://github.com/TrentenMUW/continuum">View code</a>
-            </p>
-          </div>
-          <div class="shots">
-            <a href="images/continuum.jpg"><img src="images/continuum.jpg" width="1200" height="500" loading="lazy" alt="Continuum's timeline showing several days of sample events in colored category lanes, with a red line marking the current time"></a>
-          </div>
-        </article>
+        <h2>Checking the weather against 47 airports</h2>
+        <p>TERRA downloads NOAA forecast files and decodes them in the browser. To test the decoder, I compared its output with readings from 47 airports. It was typically within 2.2&nbsp;°C and 1.8&nbsp;m/s of wind.</p>
+        <figure>
+          <a href="images/terra-weather.jpg"><img src="images/terra-weather.jpg" loading="lazy" alt="TERRA's weather page showing surface wind with a pinned readout"></a>
+          <figcaption>Surface wind on TERRA's weather page, decoded from NOAA's forecast model.</figcaption>
+        </figure>
 
-        <div class="more">
-          <article>
-            <h3>Power Atlas</h3>
-            <p class="meta">Solo prototype · React, TypeScript, Cloudflare Workers</p>
-            <p>A network graph of 251 public figures and 796 relationships. Each claim stores its source, a confidence level and a review status. The current data is a test set collected with AI that has not yet been reviewed by a person.</p>
-            <p class="actions"><a href="https://trentenmuw.github.io/PowerAtlas/">Open Power Atlas</a> <a href="https://github.com/TrentenMUW/PowerAtlas">View code</a></p>
-          </article>
-          <article>
-            <h3>Dungeon RPG</h3>
-            <p class="meta">Team project · Godot, GDScript, SQLite</p>
-            <p>A top-down 2D dungeon game. I worked on combat, chests and inventories, and moved the game's stats, enemies and loot into a SQLite database with migrations and integration tests.</p>
-            <p class="actions"><a href="https://github.com/annoah-edu/tcss360-dungeon-rpg">View code</a></p>
-          </article>
-          <article>
-            <h3>Scrawdle</h3>
-            <p class="meta">Team of four · JavaScript, Supabase, Vercel</p>
-            <p>A daily drawing game with multiplayer lobbies. I added the custom color picker, daily streaks, the leaderboard, Time Challenge mode, and player kicking with vote-to-kick.</p>
-            <p class="actions"><a href="https://scrawdle.vercel.app">Play Scrawdle</a> <a href="https://github.com/kevlam1/Scrawdle">View code</a></p>
-          </article>
-        </div>
-      </section>
+        <h2>When the sources disagree</h2>
+        <p>TERRA also traces two historic voyages: the Titanic and Shackleton's Endurance. Every position has a source and a label showing how certain it is.</p>
+        <p>Where records conflict, TERRA says so. The position the Endurance's captain logged for her sinking is 5.4 nautical miles from where the wreck was found, so the globe shows both.</p>
+        <figure>
+          <a href="images/terra-endurance.jpg"><img src="images/terra-endurance.jpg" loading="lazy" alt="The Endurance's drift track and boat journeys drawn on the globe"></a>
+          <figcaption>The Endurance's drift and the crew's boat journeys, 1914 to 1916.</figcaption>
+        </figure>
 
-      <section id="sources" aria-labelledby="sources-h">
-        <h2 id="sources-h">Data sources I've worked with</h2>
+        <h2 id="sources">Data sources I've worked with</h2>
         <table class="sources">
           <thead><tr><th scope="col">Source</th><th scope="col">Format</th><th scope="col">What I did with it</th></tr></thead>
           <tbody>
@@ -176,40 +125,67 @@
             <tr><th scope="row">Calendar exports</th><td>.ics and .csv files</td><td>Validated every row and previewed the changes before saving.</td></tr>
           </tbody>
         </table>
-      </section>
 
-      <section id="experience" class="approach" aria-labelledby="experience-h">
-        <h2 id="experience-h">Experience</h2>
-        <div>
-          <h3>Software Engineering Intern, Aclectic Systems</h3>
-          <p class="meta">February to September 2025</p>
-          <p>I built a real-time data pipeline from simulation systems to web clients, with latency under 100 ms. I also wrote a Python system that generates telemetry schemas for more than 100 parameters.</p>
-          <h3>Cloud Engineering Student, Amazon Technical Academy</h3>
-          <p class="meta">April to June 2023</p>
-          <p>I built a Java service on AWS that processed more than 1 million simulated records and fed them to other applications.</p>
-          <h3>Tools</h3>
-          <p>Python, SQL, TypeScript, JavaScript and Java. PostgreSQL, MongoDB and DynamoDB. AWS, Docker and Git.</p>
-        </div>
-      </section>
+        <h2 id="projects">More projects</h2>
+        <h3 id="continuum">Continuum</h3>
+        <p class="meta">Solo project · React, TypeScript, IndexedDB, Playwright</p>
+        <p>A calendar on one continuous line that zooms from minutes to decades. It checks every imported calendar or spreadsheet row and lists errors by row number.</p>
+        <p>I profiled it and fixed freezes of up to 2.9 seconds. In the final benchmark, the slowest panning frame was 49 ms with 1,000 events and 50 repeating series. It runs 236 automated tests before each deploy.</p>
+        <p class="actions"><a class="btn" href="https://trentenmuw.github.io/continuum/">Open Continuum</a><a href="https://github.com/TrentenMUW/continuum">View code</a></p>
+        <h3 id="power-atlas">Power Atlas</h3>
+        <p class="meta">Solo prototype · React, TypeScript, Cloudflare Workers</p>
+        <p>A network graph of 251 public figures and 796 relationships. Each claim stores its source, a confidence level and a review status. The current data is a test set collected with AI that has not yet been reviewed by a person.</p>
+        <p class="actions"><a href="https://trentenmuw.github.io/PowerAtlas/">Open Power Atlas</a><a href="https://github.com/TrentenMUW/PowerAtlas">View code</a></p>
+        <h3 id="scrawdle">Scrawdle</h3>
+        <p class="meta">Team of four · JavaScript, Supabase, Vercel</p>
+        <p>A daily drawing game with multiplayer lobbies. I added the custom color picker, daily streaks, the leaderboard, Time Challenge mode, and player kicking with vote-to-kick.</p>
+        <p class="actions"><a href="https://scrawdle.vercel.app">Play Scrawdle</a><a href="https://github.com/kevlam1/Scrawdle">View code</a></p>
+        <h3 id="dungeon-rpg">Dungeon RPG</h3>
+        <p class="meta">Team project · Godot, GDScript, SQLite</p>
+        <p>A top-down 2D dungeon game. I worked on combat, chests and inventories, and moved the game's stats, enemies and loot into a SQLite database with migrations and integration tests.</p>
+        <p class="actions"><a href="https://github.com/annoah-edu/tcss360-dungeon-rpg">View code</a></p>
 
-      <section id="approach" class="approach" aria-labelledby="approach-h">
-        <h2 id="approach-h">How I work</h2>
-        <div>
-          <p>I use AI coding tools, mainly Claude Code, and I'm open about it. For Continuum, I started with a full written spec, built it in stages, and checked each stage by hand before starting the next.</p>
-          <p>I also keep a build log of what I asked for, what changed, and what the AI got wrong. <a href="https://github.com/TrentenMUW/continuum/blob/main/LOG.md">Continuum's log</a> is a good example.</p>
-        </div>
-      </section>
+        <h2 id="experience">Experience</h2>
+        <h3>Software Engineering Intern, Aclectic Systems</h3>
+        <p class="meta">February to September 2025</p>
+        <p>I built a real-time data pipeline from simulation systems to web clients, with latency under 100 ms. I also wrote a Python system that generates telemetry schemas for more than 100 parameters.</p>
+        <h3>Cloud Engineering Student, Amazon Technical Academy</h3>
+        <p class="meta">April to June 2023</p>
+        <p>I built a Java service on AWS that processed more than 1 million simulated records and fed them to other applications.</p>
+        <h3>Tools</h3>
+        <p>Python, SQL, TypeScript, JavaScript and Java. PostgreSQL, MongoDB and DynamoDB. AWS, Docker and Git.</p>
+
+        <h2>How I work</h2>
+        <p>I use AI coding tools, mainly Claude Code, and I'm open about it. For Continuum, I started with a full written spec, built it in stages, and checked each stage by hand before starting the next.</p>
+        <p>I also keep a build log of what I asked for, what changed, and what the AI got wrong. <a href="https://github.com/TrentenMUW/continuum/blob/main/LOG.md">Continuum's log</a> is a good example.</p>
+      </article>
     </main>
 
-    <footer id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
+    <aside aria-labelledby="side-h">
+      <h2 class="side-h" id="side-h">More projects</h2>
+      <ul>
+        <li><a href="#continuum"><img src="images/continuum.jpg" alt="">A calendar with no grid, from minutes to decades</a></li>
+        <li><a href="#scrawdle"><img src="images/scrawdle.jpg" alt="">A new drawing challenge every day</a></li>
+        <li><a href="#power-atlas">Mapping 796 ties between public figures</a></li>
+        <li><a href="#dungeon-rpg">Moving a dungeon game's data into SQLite</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer id="contact">
+    <div class="foot">
+      <div>
+        <h2>Trenten Moore</h2>
+        <p>Computer science senior, University of Washington Tacoma. Based in Seattle.</p>
+      </div>
       <ul>
         <li><a href="mailto:trentenhmoore@gmail.com">trentenhmoore@gmail.com</a></li>
         <li><a href="tel:+12532936177">(253) 293-6177</a></li>
         <li><a href="https://www.linkedin.com/in/trenten-h-moore/">linkedin.com/in/trenten-h-moore</a></li>
         <li><a href="https://github.com/TrentenMUW">github.com/TrentenMUW</a></li>
       </ul>
-    </footer>
-  </div>
+      <p class="fine">This is my personal portfolio, written in the style of a news article. It isn't a news publication. TERRA is inspired by, and partly adapted from, <a href="https://earth.nullschool.net">earth.nullschool.net</a>.</p>
+    </div>
+  </footer>
 </body>
 </html>
