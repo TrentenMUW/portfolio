@@ -32,6 +32,11 @@
 
   <div class="page">
     <main id="story">
+      <section class="intro" aria-label="Introduction">
+        <p class="hi">Hi! My name is Trenten Moore, and I'm a computer science senior at the University of Washington.</p>
+        <p>I saw you were looking for a data analytics intern, and I would love the opportunity to collaborate with you on turning your data into clear answers.</p>
+        <p>My skills so far include Python, SQL and TypeScript, along with cleaning, checking and visualizing data. This website showcases my projects and experience.</p>
+      </section>
       <article>
         <p class="tags"><span>Data</span><em>Portfolio</em></p>
         <h1>The tsunami toll read 316,000. The real number was about 7</h1>
@@ -47,7 +52,6 @@
 
         <p>One field in NOAA's hazard database lists 316,000 deaths for the 2010 Haiti tsunami. That total includes the earthquake that caused it. The tsunami itself killed about 7 people.</p>
         <p>I caught the difference while building TERRA, an interactive globe of Earth's history and weather. Using the wrong field would have put a false death toll on the map.</p>
-        <p>I'm a computer science senior at the University of Washington, looking for a data analytics internship. I find, clean and check data, then turn it into tools people can explore.</p>
 
         <h2 id="terra">Cleaning 9,124 records</h2>
         <p>TERRA's events come from NOAA's public API. I left out 529 records with no location and 1,089 tsunamis that NOAA rates as doubtful, then put the rest into one shared format.</p>
@@ -155,9 +159,14 @@
         <h3>Tools</h3>
         <p>Python, SQL, TypeScript, JavaScript and Java. PostgreSQL, MongoDB and DynamoDB. AWS, Docker and Git.</p>
 
-        <h2>How I work</h2>
-        <p>I use AI coding tools, mainly Claude Code, and I'm open about it. For Continuum, I started with a full written spec, built it in stages, and checked each stage by hand before starting the next.</p>
-        <p>I also keep a build log of what I asked for, what changed, and what the AI got wrong. <a href="https://github.com/TrentenMUW/continuum/blob/main/LOG.md">Continuum's log</a> is a good example.</p>
+        <h2 id="how-i-work">How I work</h2>
+        <ol class="steps">
+          <li><strong>Start at the source.</strong> I go to the original records and learn what each field means before I use it. That's how I caught the tsunami toll.</li>
+          <li><strong>Clean by clear rules.</strong> I decide what to leave out and why, and I keep count of what was removed.</li>
+          <li><strong>Check against something independent.</strong> For TERRA's weather, that meant comparing my numbers with real airport readings.</li>
+          <li><strong>Show what's uncertain.</strong> When sources disagree, I say so instead of quietly picking one.</li>
+          <li><strong>Be open about AI.</strong> I build with AI coding tools, mainly Claude Code, and check the results. <a href="https://github.com/TrentenMUW/continuum/blob/main/LOG.md">My Continuum build log</a> records what I asked for and what the AI got wrong.</li>
+        </ol>
       </article>
     </main>
 
